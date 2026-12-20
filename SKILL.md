@@ -3,6 +3,9 @@ name: eagles-baseball-daily
 description: Daily update of Dobbs Ferry Eagles Baseball Dashboard — refreshes scores, next games, records, standings, opponent intel, JV opponent scores (Rye Neck, Irvington, Hastings, Sleepy Hollow), and publishes to dobbsferrybaseball.com via GitHub Pages. PIS formula excludes errors (positional bias); errors surfaced in JV Team Leaders.
 ---
 
+> **RETIRED December 20, 2026. DO NOT RUN.**
+> dobbsferrybaseball.com was rebuilt on this date. `index.html` is now a hand-maintained page with a single data block (`const DATA`) near the bottom. `update_dashboard.js` patches the old page structure and will corrupt the new one. To update the site, edit the DATA block in `index.html` (add `res:[ourRuns, theirRuns]` to a game, add `league:true` for conference games). `scores.json` is kept only as the 2026 archive.
+
 Daily update of Dobbs Ferry Eagles Baseball Dashboard (dobbsferrybaseball.com).
 
 ## EXECUTION MODEL: ZERO DISCRETION
