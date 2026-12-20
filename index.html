@@ -98,6 +98,13 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 .foot{margin-top:36px;background:var(--ink);padding:22px 20px 28px;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--mist)}
 .foot p+p{margin-top:8px}.foot a{color:#fff}
 .empty{padding:18px 0;font-size:15.5px;color:var(--body)}
+.signup{background:#fff;border:1px solid var(--s200);border-top:4px solid var(--royal);border-radius:4px;padding:18px;margin-top:16px}
+.sgp{font-size:16px;line-height:1.45;color:var(--ink)}.signup label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--s600);margin:14px 0 6px;text-transform:uppercase}
+.signup input[type=email],.signup input[type=text]{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--ink);border-radius:2px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.signup .ml-error input{border-color:var(--loss);border-width:2px}.signup .ml-form-recaptcha{margin-top:16px;max-width:100%;overflow:hidden}
+.signup button.primary{margin-top:16px;width:100%;min-height:48px;background:var(--royal);color:#fff;border:0;border-radius:2px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.signup h4{margin:0 0 6px;font-family:var(--disp);font-weight:800;font-size:28px;color:var(--ink);text-transform:uppercase}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 /* gould */
 .gh{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--royal),var(--royal-deep));padding:28px 20px 26px;color:#fff}
 .gh .eagle{position:absolute;right:-110px;top:-20px;width:330px;opacity:.11;filter:brightness(0) invert(1);pointer-events:none}
@@ -211,7 +218,6 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 <div class="row2"><b>Ryan Davis</b><span>VARSITY ASSISTANT</span></div>
 <div class="row2"><b>James Turenchalk</b><span>JV COACH</span></div>
 </section>
-<footer class="foot"><p>Independent fan site. Not affiliated with the Dobbs Ferry School District.</p><p>Stats from GameChanger. AI-assisted, so errors may occur.</p></footer>
 </main>
 
 <main id="gould" class="g" data-view="gould" hidden>
@@ -219,6 +225,7 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 <img class="eagle" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 598%22%3E%3Cpath fill=%22%23131B33%22 fill-rule=%22evenodd%22 d=%22M51 46 45 68 42 86 42 96 41 97 42 129 49 158 56 174 66 189 64 190 54 183 39 167 27 147 18 123 17 147 22 176 33 201 39 210 54 225 62 231 58 232 44 228 30 221 12 207 14 216 22 237 31 253 47 275 72 301 96 321 99 332 109 356 124 381 139 400 156 417 183 437 205 448 222 454 230 455 232 457 214 473 191 487 162 500 130 510 134 517 144 528 162 541 184 550 208 555 222 555 223 556 241 555 260 550 269 540 280 524 299 532 313 534 322 541 316 547 314 552 314 560 316 566 322 557 331 553 341 554 348 560 349 571 345 579 340 584 352 579 358 573 361 567 362 560 366 562 371 569 371 579 369 584 373 580 379 568 378 560 384 555 393 555 401 560 403 564 403 568 399 576 409 571 414 559 421 566 423 574 425 567 425 556 422 550 412 542 383 532 378 528 375 518 365 498 351 475 352 474 363 478 389 490 408 509 417 493 419 498 419 507 417 512 418 513 434 504 440 497 442 492 442 482 438 473 433 467 433 460 430 452 415 434 404 426 401 422 416 412 434 392 453 361 469 330 486 307 501 293 537 269 556 254 534 254 533 255 529 254 543 247 557 237 571 223 580 210 587 195 569 210 556 217 553 216 565 199 572 185 577 171 580 153 567 170 547 189 546 188 555 174 565 154 570 141 574 125 576 111 576 96 574 82 568 66 565 92 556 119 543 141 529 158 518 169 496 187 467 206 405 239 375 261 356 280 339 302 320 339 302 312 271 280 229 245 210 231 173 199 146 171 129 149 114 120 110 109 105 87 103 69 103 50 105 31 109 13 99 26 88 48 81 72 79 87 79 110 81 126 88 153 94 167 93 169 78 149 67 128 62 115 54 84Z%22/%3E%3C/svg%3E" alt="" aria-hidden="true">
 <div class="mono" style="font-size:13px;letter-spacing:.1em;color:var(--sky-pale)">DOBBS FERRY EAGLES BASEBALL</div>
 <h1>The Gould Field Plan</h1>
+<div class="mono" style="font-size:13px;color:var(--sky-pale);margin:-4px 0 16px">BY SCOTT LUKAS, A DOBBS FERRY BASEBALL PARENT</div>
 <p class="lead">Two village projects are coming to Gould Park: a new community center and a drainage fix.</p>
 <p>At some point the ballfield closes. No start date for either project has been stated in public.</p>
 <p>That date decides which school budget pays for replacement fields for modified, JV and varsity. The first of those budgets gets set in late January.</p>
@@ -263,8 +270,31 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 <p>Success is going to look like nothing at all. A bus at 3:15. A real field by 4:00. Grass stains by 5:30. Home for dinner. A schedule on the refrigerator that doesn't change by text message. Home games close enough that grandma comes. No chaos. No question marks. Just a school district doing its job, and kids getting a season they'll remember for the rest of their lives.</p>
 <p class="last">After all, baseball is the only game where the object is to get home.</p></section>
 <section class="sec"><div class="hd"><h2>Follow along</h2></div><p style="margin-top:12px">Check back monthly. Game schedules, scores and announcements are on this site all season, and field updates will be here alongside them.</p></section>
-<footer class="foot" style="font-size:13px"><p>Maintained by Dobbs Ferry baseball families. We support the Gould Park projects and want every program to land somewhere while they're built.</p><p>Updated December 20, 2026</p></footer>
+<section class="sec"><p class="sub" style="font-size:15.5px">We support the Gould Park projects and want every program to land somewhere while they're built. Updated December 20, 2026.</p></section>
 </main>
+
+<section class="sec" id="news">
+<div class="hd"><h2>Email updates</h2></div>
+<div id="mlb2-50185512" class="signup ml-form-embedContainer ml-subscribe-form ml-subscribe-form-50185512">
+<div class="ml-form-embedBody row-form">
+<p class="sgp">Occasional updates on the program and the Gould Field plan. Not often. Unsubscribe anytime.</p>
+<form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2798467/forms/207406783407326868/subscribe" data-code="" method="post" target="_blank">
+<div class="ml-form-fieldRow"><div class="ml-field-group ml-field-email ml-validate-email ml-validate-required"><label for="sg-email">Email</label><input id="sg-email" aria-label="email" aria-required="true" type="email" name="fields[email]" placeholder="you@example.com" autocomplete="email"></div></div>
+<div class="ml-form-fieldRow ml-last-item"><div class="ml-field-group ml-field-name"><label for="sg-name">First name (optional)</label><input id="sg-name" aria-label="name" type="text" name="fields[name]" autocomplete="given-name"></div></div>
+<div class="ml-form-recaptcha ml-validate-required"><script src="https://www.google.com/recaptcha/api.js"></script><div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div></div>
+<input type="hidden" name="ml-submit" value="1">
+<div class="ml-form-embedSubmit"><button type="submit" class="primary">Subscribe</button><button disabled="disabled" style="display: none;" type="button" class="loading"><span class="sr-only">Loading...</span></button></div>
+<input type="hidden" name="anticsrf" value="true">
+</form>
+</div>
+<div class="ml-form-successBody row-success" style="display: none"><h4>You're in.</h4><p class="sgp">Check your email to confirm.</p></div>
+</div>
+</section>
+<footer class="foot">
+<p style="color:#fff;font-size:13px">Developed and updated by Scott Lukas, a Dobbs Ferry baseball parent, for baseball families. <a id="contact" href="#news">scott [at] dobbsferrybaseball.com</a></p>
+<p>Independent site. Not affiliated with the Dobbs Ferry School District.</p>
+<p>AI-assisted, so errors may occur.</p>
+</footer>
 </div>
 
 <script>
@@ -423,6 +453,12 @@ function show() {
 renderGould(); show(); addEventListener("hashchange", show);
 $("rosterBtn").addEventListener("click", () => $("roster").scrollIntoView({behavior: "smooth"}));
 </script>
+<script>
+function ml_webform_success_50185512() { var $ = ml_jQuery || jQuery; $('.ml-subscribe-form-50185512 .row-success').show(); $('.ml-subscribe-form-50185512 .row-form').hide(); }
+(function () { var u = "scott", d = "dobbsferrybaseball.com", a = document.getElementById("contact"); if (a) { a.href = "mai" + "lto:" + u + "@" + d; a.textContent = u + "@" + d; } })();
+</script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v6332a7a4d14b62ac7a934a2e54b967a2" type="text/javascript"></script>
+<script>fetch("https://assets.mailerlite.com/jsonp/2798467/forms/207406783407326868/takel").catch(function () {});</script>
 <script data-goatcounter="https://dobbsferrybaseball.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
