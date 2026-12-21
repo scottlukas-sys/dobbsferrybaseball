@@ -191,6 +191,7 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 <section class="sec" id="schedule">
 <div class="hd"><h2 id="schedTitle">Schedule</h2></div>
 <div id="games"></div>
+<p class="sub" id="schedExtra" style="font-size:14.5px;margin-top:12px"></p>
 
 </section>
 
@@ -332,14 +333,17 @@ const DATA = {
       {d:"2027-04-14",t:"17:00",ha:"vs",opp:"Blind Brook",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
       {d:"2027-04-16",t:"17:00",ha:"vs",opp:"Tuckahoe",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
       {d:"2027-04-19",t:"16:30",ha:"vs",opp:"Valhalla",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
-      {d:"2027-04-20",t:"17:00",ha:"at",opp:"Tuckahoe",venue:"Tuckahoe",map:"Tuckahoe High School, Eastchester NY"},
+      {d:"2027-04-20",t:"16:30",ha:"at",opp:"Tuckahoe",venue:"Parkway Oval",map:"Parkway Oval, Tuckahoe NY"},
       {d:"2027-04-24",t:"11:00",ha:"at",opp:"Sleepy Hollow",venue:"Sleepy Hollow High School",map:"Sleepy Hollow High School, Sleepy Hollow NY"},
       {d:"2027-04-28",t:"17:00",ha:"at",opp:"Rye Neck",venue:"Rye Neck High School",map:"Rye Neck High School, Mamaroneck NY"},
       {d:"2027-04-30",t:"17:00",ha:"vs",opp:"Rye Neck",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
       {d:"2027-05-04",t:"17:00",ha:"vs",opp:"Albertus Magnus",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
       {d:"2027-05-06",t:"17:00",ha:"at",opp:"Albertus Magnus",venue:"Albertus Magnus High School",map:"Albertus Magnus High School, Bardonia NY"},
+      {d:"2027-05-08",t:"11:00",ha:"vs",opp:"Irvington",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
+      {d:"2027-05-10",t:"16:30",ha:"at",opp:"Bronxville",venue:"Scout Field",map:"Scout Field, Bronxville NY"},
       {d:"2027-05-12",t:"16:30",ha:"vs",opp:"Leffell School",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"}
     ],
+    scheduleExtra: "Also planned: a Section 1 game at Doubleday Stadium in Cooperstown on Sunday, April 25, part of the team's overnight trip on April 24 and 25. Opponent and time to come.",
     standStamp: "2026 FINAL",
     standings: [["Hastings",8,3,".727","–"],["Rye Neck",7,2,".778","–"],["Tuckahoe",6,4,".600","1.5"],["Blind Brook",5,4,".556","2"],["Dobbs Ferry",2,8,".200","5.5"],["Leffell",0,7,".000","6"]],
     statNote: "2026 numbers, shown as placeholders until opening day.",
@@ -350,7 +354,7 @@ const DATA = {
     stats: {games: 21,
       bat: [["Henry Brewer",15,29,6,10,1,0,0,2,4,8,2,8,0],["Don Anthony Dilorenzo-Troy",20,45,7,9,1,0,0,2,6,10,3,5,0],["Rommel Eusebio",4,4,2,2,1,0,0,2,1,1,1,0,0],["Jake Evan",20,62,13,19,3,0,1,4,10,8,1,9,0],["Ian Foley",13,29,2,11,3,0,0,3,0,7,0,0,0],["Rodger Frisch",11,14,2,0,0,0,0,2,2,8,0,0,0],["Eli Gallagher",3,2,0,0,0,0,0,0,0,2,0,0,0],["Ian Hwangbo",19,52,8,14,3,0,0,5,8,13,0,1,0],["Sammy Keltz",1,1,1,1,0,0,0,0,0,0,0,0,0],["Drew Kimerling",19,56,6,15,0,0,0,6,2,13,1,4,0],["DJ Kollar",21,59,11,18,4,0,0,15,11,10,2,10,1],["Vaughn Lukas",1,1,0,0,0,0,0,0,0,1,0,0,0],["Brendan Marron",20,56,6,14,1,0,0,4,7,17,3,4,0],["Brendan Molina",7,5,0,1,0,0,0,0,0,2,0,0,0],["Jack Rizzo",1,1,0,0,0,0,0,0,0,1,0,0,0],["Andrew Zendel",21,66,8,25,3,0,0,14,2,14,4,1,1]],
       pit: [["Ian Foley",6,28,14,16,15,15,14,0,0,0],["Rodger Frisch",5,15,6,8,8,6,2,0,0,0],["Eli Gallagher",5,26,11,12,10,11,7,0,1,0],["Ian Hwangbo",5,34,6,11,8,17,8,0,0,0],["Drew Kimerling",6,22,13,16,14,5,10,0,1,0],["DJ Kollar",1,5,2,4,0,1,3,0,0,0],["Brendan Marron",4,18,8,6,1,2,8,1,0,0],["Brendan Molina",10,50,29,23,16,12,12,1,0,0],["Andrew Zendel",10,88,27,22,16,29,27,3,1,0]]},
-    roster: "Returning 2026 players and their 2026 numbers, shown as placeholders. The 2027 roster posts after tryouts in March. Tap a name for the full line."
+    roster: "Returning 2026 players and their 2026 numbers, shown as placeholders. The 2027 roster posts after tryouts, which start Monday, March 8. Tap a name for the full line."
   },
   jv: {
     status: null, games: [], standings: null,
@@ -362,7 +366,7 @@ const DATA = {
       bat: [["Winston Burgess",11,23,1,3,1,0,0,3,4,11,1,0,0],["Declan Cho",14,20,6,5,1,0,0,3,4,5,3,3,0],["Elias Gallagher",2,2,0,0,0,0,0,0,0,2,0,0,0],["Julian Graf",13,28,5,4,0,0,0,6,5,3,0,1,0],["Mina Hwangbo",12,21,4,5,0,0,0,3,8,7,1,3,0],["James Gotcsik Karpinos",13,31,8,8,1,0,0,7,7,9,0,3,0],["Sam Keltz",14,41,16,14,3,0,0,5,6,7,1,13,0],["Michael Kingston",13,20,3,3,2,0,0,6,5,11,1,1,0],["Vaughn Lukas",12,36,9,10,2,0,0,8,6,6,2,6,1],["Gianfranco Mangone",9,13,0,0,0,0,0,0,1,11,2,1,0],["Matthew Moon",11,17,3,3,1,0,0,4,0,5,0,1,1],["Jack Rizzo",14,40,10,10,3,1,0,10,3,10,1,9,0],["Aaron Sellitti",14,33,10,6,2,1,0,7,13,14,1,7,0],["Jude Zonana",10,21,8,5,1,0,0,3,5,6,2,2,0]],
       pit: [["Winston Burgess",7,67,23,24,8,11,18,1,0,0],["Elias Gallagher",1,5,0,1,1,2,4,0,0,0],["Mina Hwangbo",4,24,13,15,4,2,4,0,0,0],["Sam Keltz",5,35,16,19,14,17,13,1,0,0],["Michael Kingston",6,25,10,11,10,13,8,0,0,0],["Matthew Moon",1,1,2,5,2,2,0,0,0,0],["Jack Rizzo",6,49,30,29,13,13,14,0,0,0],["Aaron Sellitti",1,7,3,3,2,1,3,0,0,0],["Jude Zonana",8,37,26,21,6,9,14,1,0,0]]},
     scheduleNote: "The 2027 JV schedule has not been posted yet. It will appear here as soon as the district releases it.",
-    roster: "2026 JV players and their 2026 numbers, shown as placeholders. The 2027 JV roster posts after tryouts in March. Tap a name for the full line."
+    roster: "2026 JV players and their 2026 numbers, shown as placeholders. The 2027 JV roster posts after tryouts, which start Monday, March 8. Tap a name for the full line."
   },
   /* Who to watch, by opponent. Returning 2026 honorees (The Journal News/lohud lists). */
   watch: {
@@ -487,6 +491,7 @@ function renderTeam(key) {
   $("games").innerHTML = games.length ? games.map(g => { const s = dt(g), won = g.res && g.res[0] > g.res[1];
     return '<div class="game' + (g === next ? " next" : "") + '"><div class="d">' + MON[s.getMonth()] + " " + s.getDate() + '</div><div><div class="o">' + g.ha + " " + esc(g.opp) + '</div><div class="t">' + DOW[s.getDay()] + " " + clock(g) + ' · <a href="' + mapUrl(g) + '">' + esc(g.venue) + '</a></div></div>' +
       (g.res ? '<div class="res" style="color:var(--' + (won ? "win" : "loss") + ')">' + (won ? "W " : "L ") + g.res[0] + "–" + g.res[1] + '</div>' : '<div></div>') + '</div>'; }).join("") : '<div class="empty">' + esc(T.scheduleNote || "") + '</div>';
+  $("schedExtra").textContent = T.scheduleExtra || ""; $("schedExtra").hidden = !T.scheduleExtra;
   $("rosterBody").textContent = T.roster || "";
   renderStats(key);
 }
@@ -508,7 +513,7 @@ function show() {
   document.title = tab === "gould" ? "The Gould Field Plan | Dobbs Ferry Eagles Baseball" : "Dobbs Ferry Eagles Baseball" + (tab === "jv" ? " | JV" : "");
   if (show.seen && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: "/" + tab, title: document.title});
   const pe = player && document.getElementById(player);
-  if (pe) { pe.open = true; pe.scrollIntoView({block: "start"}); window.scrollBy(0, -70); }
+  if (pe) { pe.open = true; window.scrollTo(0, pe.getBoundingClientRect().top + window.scrollY - (document.querySelector(".tabs").offsetHeight + 12)); }
   else if (show.seen) window.scrollTo(0, 0);
   show.seen = true;
 }
