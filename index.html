@@ -105,6 +105,15 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 .signup button.primary{margin-top:16px;width:100%;min-height:48px;background:var(--royal);color:#fff;border:0;border-radius:2px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .signup h4{margin:0 0 6px;font-family:var(--disp);font-weight:800;font-size:28px;color:var(--ink);text-transform:uppercase}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:2px;margin-top:14px;overflow:hidden}.seg button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:0 18px;min-height:44px;background:#fff;color:var(--ink);border:0;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.scroll{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+.st{width:auto;min-width:100%;font-size:14.5px;white-space:nowrap}.st th,.st td{padding:11px 9px;text-align:right;border-bottom:1px solid var(--s200);font-variant-numeric:tabular-nums;color:var(--ink)}
+.st th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--s600);font-weight:700;cursor:pointer;user-select:none;border-bottom:2px solid var(--ink)}.st th[aria-sort]{color:var(--royal)}
+.st td:first-child{font-family:var(--text)}.st th:first-child,.st td:first-child{text-align:left;position:sticky;left:0;background:var(--chalk);padding-left:0;font-weight:600;box-shadow:1px 0 0 var(--s200)}
+.st td:first-child a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--s400);text-underline-offset:3px}.st td.on{font-weight:700;color:var(--royal)}
+.pp{border-bottom:1px solid var(--s200)}.pp summary{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:52px;padding:15px 0;cursor:pointer}.pp summary::-webkit-details-marker{display:none}
+.pp .n{font-size:16.5px;font-weight:700;color:var(--ink)}.pp .l{font-family:var(--mono);font-size:11.5px;color:var(--s600);text-align:right}.pp[open] summary .n{color:var(--royal)}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--s200);border:1px solid var(--s200);margin:8px 0 16px}.pg>div{background:#fff;padding:9px 10px}.pg .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--s600)}.pg .v{font-family:var(--disp);font-weight:800;font-size:24px;line-height:1.1;color:var(--ink)}
 /* gould */
 .gh{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--royal),var(--royal-deep));padding:28px 20px 26px;color:#fff}
 .gh .eagle{position:absolute;right:-110px;top:-20px;width:330px;opacity:.11;filter:brightness(0) invert(1);pointer-events:none}
@@ -185,6 +194,13 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 
 </section>
 
+<section class="sec" id="statSec">
+<div class="hd"><h2>Player stats</h2><div class="sub" id="statNote"></div></div>
+<div class="seg"><button type="button" data-k="bat" aria-pressed="true">Hitting</button><button type="button" data-k="pit" aria-pressed="false">Pitching</button></div>
+<div class="scroll"><table class="st" id="statTable"></table></div>
+<div class="sub" style="margin-top:10px">Tap a column to sort. Tap a name for that player's full line. Swipe sideways for more columns.</div>
+</section>
+
 <section class="sec">
 <div class="hd"><h2>Follow</h2></div>
 <div class="lab" style="margin-top:14px">Eagles</div>
@@ -196,7 +212,7 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 </div>
 <div class="lab" style="margin-top:18px">Around the area</div>
 <div class="chips">
-<a href="https://www.instagram.com/tuckahoevarsitybaseball">Tuckahoe</a><a href="https://www.instagram.com/bbtrojanathletics">Blind Brook</a><a href="https://www.instagram.com/hastingsbaseball">Hastings</a><a href="https://www.instagram.com/ardsley_varsitybaseball">Ardsley</a><a href="https://www.instagram.com/lohudsports">lohud sports</a>
+<a href="https://www.instagram.com/hastingsbaseball">Hastings</a><a href="https://www.instagram.com/ryeneckbaseball">Rye Neck</a><a href="https://www.instagram.com/tuckahoevarsitybaseball">Tuckahoe</a><a href="https://www.instagram.com/bbtrojanathletics">Blind Brook</a><a href="https://www.instagram.com/leffell_baseball">Leffell</a><a href="https://www.instagram.com/ardsley_varsitybaseball">Ardsley</a><a href="https://www.instagram.com/lohudsports">lohud sports</a>
 </div>
 </section>
 
@@ -210,6 +226,7 @@ tr.us{background:var(--sky-pale)}tr.us th,tr.us td{font-weight:700}
 <section class="sec" id="roster">
 <div class="hd"><h2>Roster</h2></div>
 <div class="empty" id="rosterBody"></div>
+<div id="rosterList"></div>
 </section>
 
 <section class="sec">
@@ -326,15 +343,26 @@ const DATA = {
     standStamp: "2026 FINAL",
     standings: [["Hastings",8,3,".727","–"],["Rye Neck",7,2,".778","–"],["Tuckahoe",6,4,".600","1.5"],["Blind Brook",5,4,".556","2"],["Dobbs Ferry",2,8,".200","5.5"],["Leffell",0,7,".000","6"]],
     statNote: "2026 numbers, shown as placeholders until opening day.",
-    hitters: [["Anthony Ficarrotta","26 H · 3 HR · 18 RBI · 24 SB",3.55],["Jake Evan","19 H · 1 HR · 10 BB · 9 SB",2.37],["DJ Kollar","18 H · 4 2B · 15 RBI · 10 SB",2.31],["Andrew Zendel","25 H · 3 2B · 14 RBI",2.09],["Brendan Marron","14 H · 7 BB · 4 SB",1.39]],
-    pitchers: [["Anthony Ficarrotta","35.2 IP · 53 K · 3 W",7.33],["Andrew Zendel","29.1 IP · 27 K · 3 W",3.58]],
-    leaders: [["AVG","Andrew Zendel",".379"],["OBP","Zendel, Kollar",".425"],["OPS","A. Ficarrotta",".985"],["HITS","A. Ficarrotta","26"],["RBI","A. Ficarrotta","18"],["SB","A. Ficarrotta","24"],["WINS","Zendel, Ficarrotta","3"],["ERA","A. Ficarrotta","3.53"]],
-    roster: "The 2027 roster posts after tryouts in March."
+    hitters: [["Jake Evan","19 H · 1 HR · 10 BB · 9 SB",2.37],["DJ Kollar","18 H · 4 2B · 15 RBI · 10 SB",2.31],["Andrew Zendel","25 H · 3 2B · 14 RBI",2.09],["Brendan Marron","14 H · 7 BB · 4 SB",1.39]],
+    pitchers: [["Andrew Zendel","29.1 IP · 27 K · 3 W",3.58]],
+    leaders: [], /* computed from stats below */
+    /* Season totals. games = team games played. bat: name,G,AB,R,H,2B,3B,HR,RBI,BB,SO,HBP,SB,SF. pit: name,G,outs (IP x 3),H,R,ER,BB,SO,W,L,SV. Replace both lists from the GameChanger season-totals screen. */
+    stats: {games: 21,
+      bat: [["Henry Brewer",15,29,6,10,1,0,0,2,4,8,2,8,0],["Don Anthony Dilorenzo-Troy",20,45,7,9,1,0,0,2,6,10,3,5,0],["Rommel Eusebio",4,4,2,2,1,0,0,2,1,1,1,0,0],["Jake Evan",20,62,13,19,3,0,1,4,10,8,1,9,0],["Ian Foley",13,29,2,11,3,0,0,3,0,7,0,0,0],["Rodger Frisch",11,14,2,0,0,0,0,2,2,8,0,0,0],["Eli Gallagher",3,2,0,0,0,0,0,0,0,2,0,0,0],["Ian Hwangbo",19,52,8,14,3,0,0,5,8,13,0,1,0],["Sammy Keltz",1,1,1,1,0,0,0,0,0,0,0,0,0],["Drew Kimerling",19,56,6,15,0,0,0,6,2,13,1,4,0],["DJ Kollar",21,59,11,18,4,0,0,15,11,10,2,10,1],["Vaughn Lukas",1,1,0,0,0,0,0,0,0,1,0,0,0],["Brendan Marron",20,56,6,14,1,0,0,4,7,17,3,4,0],["Brendan Molina",7,5,0,1,0,0,0,0,0,2,0,0,0],["Jack Rizzo",1,1,0,0,0,0,0,0,0,1,0,0,0],["Andrew Zendel",21,66,8,25,3,0,0,14,2,14,4,1,1]],
+      pit: [["Ian Foley",6,28,14,16,15,15,14,0,0,0],["Rodger Frisch",5,15,6,8,8,6,2,0,0,0],["Eli Gallagher",5,26,11,12,10,11,7,0,1,0],["Ian Hwangbo",5,34,6,11,8,17,8,0,0,0],["Drew Kimerling",6,22,13,16,14,5,10,0,1,0],["DJ Kollar",1,5,2,4,0,1,3,0,0,0],["Brendan Marron",4,18,8,6,1,2,8,1,0,0],["Brendan Molina",10,50,29,23,16,12,12,1,0,0],["Andrew Zendel",10,88,27,22,16,29,27,3,1,0]]},
+    roster: "Returning 2026 players and their 2026 numbers, shown as placeholders. The 2027 roster posts after tryouts in March. Tap a name for the full line."
   },
   jv: {
-    status: null, games: [], standings: null, hitters: [], pitchers: [], leaders: [],
+    status: null, games: [], standings: null,
+    statNote: "2026 numbers, shown as placeholders until opening day.",
+    hitters: [["Sam Keltz","14 H · 5 RBI · 6 BB · 13 SB",2.34],["Vaughn Lukas","10 H · 8 RBI · 6 BB · 6 SB",1.95],["Jack Rizzo","10 H · 10 RBI · 3 BB · 9 SB",1.64],["Aaron Sellitti","6 H · 7 RBI · 13 BB · 7 SB",1.51],["James Gotcsik Karpinos","8 H · 7 RBI · 7 BB · 3 SB",1.2]],
+    pitchers: [["Winston Burgess","22.1 IP · 18 K · 1 W",4.32],["Jude Zonana","12.1 IP · 14 K · 1 W",1.75],["Jack Rizzo","16.1 IP · 14 K",1.38]],
+    leaders: [],
+    stats: {games: 14,
+      bat: [["Winston Burgess",11,23,1,3,1,0,0,3,4,11,1,0,0],["Declan Cho",14,20,6,5,1,0,0,3,4,5,3,3,0],["Elias Gallagher",2,2,0,0,0,0,0,0,0,2,0,0,0],["Julian Graf",13,28,5,4,0,0,0,6,5,3,0,1,0],["Mina Hwangbo",12,21,4,5,0,0,0,3,8,7,1,3,0],["James Gotcsik Karpinos",13,31,8,8,1,0,0,7,7,9,0,3,0],["Sam Keltz",14,41,16,14,3,0,0,5,6,7,1,13,0],["Michael Kingston",13,20,3,3,2,0,0,6,5,11,1,1,0],["Vaughn Lukas",12,36,9,10,2,0,0,8,6,6,2,6,1],["Gianfranco Mangone",9,13,0,0,0,0,0,0,1,11,2,1,0],["Matthew Moon",11,17,3,3,1,0,0,4,0,5,0,1,1],["Jack Rizzo",14,40,10,10,3,1,0,10,3,10,1,9,0],["Aaron Sellitti",14,33,10,6,2,1,0,7,13,14,1,7,0],["Jude Zonana",10,21,8,5,1,0,0,3,5,6,2,2,0]],
+      pit: [["Winston Burgess",7,67,23,24,8,11,18,1,0,0],["Elias Gallagher",1,5,0,1,1,2,4,0,0,0],["Mina Hwangbo",4,24,13,15,4,2,4,0,0,0],["Sam Keltz",5,35,16,19,14,17,13,1,0,0],["Michael Kingston",6,25,10,11,10,13,8,0,0,0],["Matthew Moon",1,1,2,5,2,2,0,0,0,0],["Jack Rizzo",6,49,30,29,13,13,14,0,0,0],["Aaron Sellitti",1,7,3,3,2,1,3,0,0,0],["Jude Zonana",8,37,26,21,6,9,14,1,0,0]]},
     scheduleNote: "The 2027 JV schedule has not been posted yet. It will appear here as soon as the district releases it.",
-    roster: "The 2027 JV roster posts after tryouts in March."
+    roster: "2026 JV players and their 2026 numbers, shown as placeholders. The 2027 JV roster posts after tryouts in March. Tap a name for the full line."
   },
   /* Who to watch, by opponent. Returning 2026 honorees (The Journal News/lohud lists). */
   watch: {
@@ -398,6 +426,34 @@ const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","
 const dt = g => new Date(g.d + "T" + g.t + ":00");
 const clock = g => { let [h, m] = g.t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + String(m).padStart(2, "0") + " " + ap; };
 const mapUrl = g => "https://maps.apple.com/?q=" + encodeURIComponent(g.map || g.venue);
+const ST = {team: "varsity", mode: "bat", key: {bat: "H", pit: "IP"}, dir: {bat: -1, pit: -1}};
+const slug = n => (ST.team === "jv" ? "jp-" : "p-") + n.toLowerCase().replace(/[^a-z]+/g, "-");
+const f3 = x => isFinite(x) ? x.toFixed(3).replace(/^0/, "") : "–", f2 = x => isFinite(x) ? x.toFixed(2) : "–", ipf = o => Math.floor(o / 3) + "." + o % 3;
+const batRow = r => { const [n, g, ab, rr, h, d, t, hr, rbi, bb, so, hbp, sb, sf] = r, pa = ab + bb + hbp + sf, obp = pa ? (h + bb + hbp) / pa : NaN, slg = ab ? (h + d + 2 * t + 3 * hr) / ab : NaN; return {n, G: g, AB: ab, R: rr, H: h, "2B": d, "3B": t, HR: hr, RBI: rbi, BB: bb, SO: so, HBP: hbp, SB: sb, AVG: ab ? h / ab : NaN, OBP: obp, SLG: slg, OPS: obp + slg}; };
+const pitRow = r => { const [n, g, o, h, rr, er, bb, so, w, l, sv] = r; return {n, G: g, IP: o, W: w, L: l, SV: sv, H: h, R: rr, ER: er, BB: bb, SO: so, ERA: o ? er * 21 / o : NaN, WHIP: o ? (h + bb) * 3 / o : NaN}; };
+const COLS = {bat: ["G","AB","R","H","2B","3B","HR","RBI","BB","SO","SB","AVG","OBP","OPS"], pit: ["G","IP","W","L","SV","H","R","ER","BB","SO","ERA","WHIP"]};
+const cell = (k, v) => k === "IP" ? ipf(v) : ["AVG","OBP","SLG","OPS"].includes(k) ? f3(v) : ["ERA","WHIP"].includes(k) ? f2(v) : v;
+const lowBest = k => k === "ERA" || k === "WHIP";
+function leadersFrom(S) {
+  const B = S.bat.map(batRow), P = S.pit.map(pitRow), qb = B.filter(b => b.AB >= 2 * S.games), qp = P.filter(p => p.IP >= 1.5 * S.games);
+  const top = (lab, a, k) => { a = a.filter(x => isFinite(x[k])); if (!a.length) return null; const v = lowBest(k) ? Math.min(...a.map(x => x[k])) : Math.max(...a.map(x => x[k])); if (!lowBest(k) && !v) return null; const who = a.filter(x => cell(k, x[k]) === cell(k, v)).map(x => x.n); return [lab, who.length > 1 ? who.map(n => n.split(" ").pop()).join(", ") : who[0], cell(k, v)]; };
+  return [top("AVG", qb, "AVG"), top("OBP", qb, "OBP"), top("OPS", qb, "OPS"), top("HITS", B, "H"), top("RBI", B, "RBI"), top("SB", B, "SB"), top("WINS", P, "W"), top("ERA", qp, "ERA")].filter(Boolean);
+}
+function renderStats(key) {
+  const T = DATA[key], S = T.stats; ST.team = key; $("statSec").hidden = !S; $("rosterList").innerHTML = ""; if (!S) return;
+  $("statNote").textContent = T.statNote || "";
+  const m = ST.mode, k = ST.key[m], dir = ST.dir[m], rows = S[m].map(m === "bat" ? batRow : pitRow);
+  rows.sort((a, b) => { const x = a[k], y = b[k]; if (!isFinite(x) || !isFinite(y)) return isFinite(y) - isFinite(x); return (x - y) * dir || b.G - a.G; });
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === m));
+  $("statTable").innerHTML = '<thead><tr><th scope="col">PLAYER</th>' + COLS[m].map(c => '<th scope="col" data-c="' + c + '"' + (c === k ? ' aria-sort="' + (dir < 0 ? "descending" : "ascending") + '"' : "") + '>' + c + '</th>').join("") + '</tr></thead><tbody>' +
+    rows.map(r => '<tr><td><a href="#' + slug(r.n) + '">' + esc(r.n) + '</a></td>' + COLS[m].map(c => '<td' + (c === k ? ' class="on"' : "") + '>' + cell(c, r[c]) + '</td>').join("") + '</tr>').join("") + '</tbody>';
+  const pit = {}; S.pit.forEach(r => pit[r[0]] = pitRow(r));
+  const grid = (o, keys) => '<div class="pg">' + keys.map(c => '<div><div class="k">' + c + '</div><div class="v">' + cell(c, o[c]) + '</div></div>').join("") + '</div>';
+  $("rosterList").innerHTML = S.bat.map(batRow).sort((a, b) => a.n.split(" ").pop().localeCompare(b.n.split(" ").pop())).map(b => { const p = pit[b.n];
+    return '<details class="pp" id="' + slug(b.n) + '"><summary><span class="n">' + esc(b.n) + '</span><span class="l">' + b.H + " H · " + f3(b.AVG) + " AVG" + (p ? " · " + ipf(p.IP) + " IP" : "") + '</span></summary>' +
+      '<div class="lab">Hitting</div>' + grid(b, ["G","AB","R","H","2B","3B","HR","RBI","BB","SO","HBP","SB","AVG","OBP","SLG","OPS"]) +
+      (p ? '<div class="lab">Pitching</div>' + grid(p, ["G","IP","W","L","SV","H","R","ER","BB","SO","ERA","WHIP"]) : "") + '</details>'; }).join("");
+}
 function renderTeam(key) {
   const T = DATA[key], now = new Date(), games = T.games;
   let w = 0, l = 0, lw = 0, ll = 0, streak = "–", run = 0, last = "";
@@ -424,13 +480,15 @@ function renderTeam(key) {
   const list = (rows, label) => { if (!rows.length) return ""; const mx = Math.max(...rows.map(r => r[2])); return '<div class="lab grp">' + label + '</div>' + rows.map((r, i) => '<div class="pl"><div class="r">' + (i + 1) + '</div><div><div class="n">' + esc(r[0]) + '</div><div class="l">' + esc(r[1]) + '</div></div><div class="s">' + r[2].toFixed(2) + '</div><div class="bar"><i style="width:' + Math.round(r[2] / mx * 100) + '%"></i></div></div>').join(""); };
   $("playSec").hidden = !(T.hitters.length + T.pitchers.length);
   $("players").innerHTML = list(T.hitters, "Hitters") + list(T.pitchers, "Pitchers"); $("playNote").textContent = (T.statNote ? T.statNote + " " : "") + "Player Impact Score, per game.";
-  $("leadSec").hidden = !T.leaders.length; $("leadNote").textContent = T.statNote || "";
-  $("leaders").innerHTML = T.leaders.map(r => '<div><div class="k">' + r[0] + '</div><div class="w">' + esc(r[1]) + '<b>' + r[2] + '</b></div></div>').join("");
+  const leaders = T.stats ? leadersFrom(T.stats) : T.leaders;
+  $("leadSec").hidden = !leaders.length; $("leadNote").textContent = T.statNote || "";
+  $("leaders").innerHTML = leaders.map(r => '<div><div class="k">' + r[0] + '</div><div class="w">' + esc(r[1]) + '<b>' + r[2] + '</b></div></div>').join("");
   $("schedTitle").textContent = DATA.season + (key === "jv" ? " JV schedule" : " schedule");
   $("games").innerHTML = games.length ? games.map(g => { const s = dt(g), won = g.res && g.res[0] > g.res[1];
     return '<div class="game' + (g === next ? " next" : "") + '"><div class="d">' + MON[s.getMonth()] + " " + s.getDate() + '</div><div><div class="o">' + g.ha + " " + esc(g.opp) + '</div><div class="t">' + DOW[s.getDay()] + " " + clock(g) + ' · <a href="' + mapUrl(g) + '">' + esc(g.venue) + '</a></div></div>' +
       (g.res ? '<div class="res" style="color:var(--' + (won ? "win" : "loss") + ')">' + (won ? "W " : "L ") + g.res[0] + "–" + g.res[1] + '</div>' : '<div></div>') + '</div>'; }).join("") : '<div class="empty">' + esc(T.scheduleNote || "") + '</div>';
   $("rosterBody").textContent = T.roster || "";
+  renderStats(key);
 }
 function renderGould() {
   $("gNext").innerHTML = GOULD.next.map(n => '<div class="nx"><b>' + esc(n.when) + '</b><p>' + esc(n.text) + '</p></div>').join("");
@@ -442,15 +500,21 @@ function renderGould() {
   $("gMiles").innerHTML = GOULD.miles.map(m => '<div class="mile"><b>' + m.n + '</b><div><p>' + esc(m.text) + '</p>' + (m.when ? '<span>' + esc(m.when) + '</span>' : "") + '</div></div>').join("");
 }
 function show() {
-  let tab = (location.hash || "#varsity").slice(1); if (tab === "field-plan") tab = "gould"; if (!["varsity","jv","gould"].includes(tab)) tab = "varsity";
+  let tab = (location.hash || "#varsity").slice(1); if (tab === "field-plan") tab = "gould";
+  const player = /^j?p-/.test(tab) ? tab : ""; if (player) tab = tab[0] === "j" ? "jv" : "varsity"; if (!["varsity","jv","gould"].includes(tab)) tab = "varsity";
   document.querySelectorAll(".tabs a").forEach(a => a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("team").hidden = tab === "gould"; $("gould").hidden = tab !== "gould";
   if (tab !== "gould") renderTeam(tab);
   document.title = tab === "gould" ? "The Gould Field Plan | Dobbs Ferry Eagles Baseball" : "Dobbs Ferry Eagles Baseball" + (tab === "jv" ? " | JV" : "");
   if (show.seen && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: "/" + tab, title: document.title});
-  if (show.seen) window.scrollTo(0, 0); show.seen = true;
+  const pe = player && document.getElementById(player);
+  if (pe) { pe.open = true; pe.scrollIntoView({block: "start"}); window.scrollBy(0, -70); }
+  else if (show.seen) window.scrollTo(0, 0);
+  show.seen = true;
 }
 renderGould(); show(); addEventListener("hashchange", show);
+document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { ST.mode = b.dataset.k; renderStats(ST.team); } });
+$("statTable").addEventListener("click", e => { const th = e.target.closest("th[data-c]"); if (!th) return; const m = ST.mode, c = th.dataset.c; ST.dir[m] = ST.key[m] === c ? -ST.dir[m] : (lowBest(c) ? 1 : -1); ST.key[m] = c; renderStats(ST.team); });
 $("rosterBtn").addEventListener("click", () => $("roster").scrollIntoView({behavior: "smooth"}));
 </script>
 <script>
