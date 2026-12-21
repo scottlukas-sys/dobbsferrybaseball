@@ -335,6 +335,7 @@ const DATA = {
       {d:"2027-04-19",t:"16:30",ha:"vs",opp:"Valhalla",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
       {d:"2027-04-20",t:"16:30",ha:"at",opp:"Tuckahoe",venue:"Parkway Oval",map:"Parkway Oval, Tuckahoe NY"},
       {d:"2027-04-24",t:"11:00",ha:"at",opp:"Sleepy Hollow",venue:"Sleepy Hollow High School",map:"Sleepy Hollow High School, Sleepy Hollow NY"},
+      {d:"2027-04-25",t:null,ha:"vs",opp:"Opponent TBA",venue:"Doubleday Stadium, Cooperstown",map:"Doubleday Field, Cooperstown NY"}, /* Cooperstown trip, per Coach Adamo 12/21/26. Not on the district feed yet. */
       {d:"2027-04-28",t:"17:00",ha:"at",opp:"Rye Neck",venue:"Rye Neck High School",map:"Rye Neck High School, Mamaroneck NY"},
       {d:"2027-04-30",t:"17:00",ha:"vs",opp:"Rye Neck",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
       {d:"2027-05-04",t:"17:00",ha:"vs",opp:"Albertus Magnus",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"},
@@ -343,7 +344,7 @@ const DATA = {
       {d:"2027-05-10",t:"16:30",ha:"at",opp:"Bronxville",venue:"Scout Field",map:"Scout Field, Bronxville NY"},
       {d:"2027-05-12",t:"16:30",ha:"vs",opp:"Leffell School",venue:"Gould Park",map:"Gould Park, Dobbs Ferry NY"}
     ],
-    scheduleExtra: "Also planned: a Section 1 game at Doubleday Stadium in Cooperstown on Sunday, April 25, part of the team's overnight trip on April 24 and 25. Opponent and time to come.",
+    scheduleExtra: "The April 25 game is part of the team's overnight Cooperstown trip, the weekend of April 24 and 25. Opponent and time to come.",
     standStamp: "2026 FINAL",
     standings: [["Hastings",8,3,".727","–"],["Rye Neck",7,2,".778","–"],["Tuckahoe",6,4,".600","1.5"],["Blind Brook",5,4,".556","2"],["Dobbs Ferry",2,8,".200","5.5"],["Leffell",0,7,".000","6"]],
     statNote: "2026 numbers, shown as placeholders until opening day.",
@@ -427,8 +428,8 @@ miles: [
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"], DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const dt = g => new Date(g.d + "T" + g.t + ":00");
-const clock = g => { let [h, m] = g.t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + String(m).padStart(2, "0") + " " + ap; };
+const dt = g => new Date(g.d + "T" + (g.t || "12:00") + ":00");
+const clock = g => { if (!g.t) return "Time TBA"; let [h, m] = g.t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + String(m).padStart(2, "0") + " " + ap; };
 const mapUrl = g => "https://maps.apple.com/?q=" + encodeURIComponent(g.map || g.venue);
 const ST = {team: "varsity", mode: "bat", key: {bat: "H", pit: "IP"}, dir: {bat: -1, pit: -1}};
 const slug = n => (ST.team === "jv" ? "jp-" : "p-") + n.toLowerCase().replace(/[^a-z]+/g, "-");
